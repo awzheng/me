@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#2b2826",
+  themeColor: "#1c1b1a",
 };
 
 // Runs before first paint: restores the saved toggle icon, and hides the page (see .fonts-loading

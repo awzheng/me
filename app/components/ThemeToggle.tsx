@@ -19,7 +19,7 @@ export default function ThemeToggle() {
   return (
     <button type="button" className="theme-toggle" onClick={next} aria-label="Change icon">
       {Array.from({ length: ICON_COUNT }, (_, i) => (
-        <img key={i} src={`/images/icons/toggle-icons/icon-${i + 1}.png`} alt="" width={32} height={32} />
+        <img key={i} src={`/images/icons/toggle-icons/icon-${i + 1}.webp`} alt="" width={32} height={32} />
       ))}
     </button>
   );
