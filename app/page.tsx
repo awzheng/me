@@ -20,6 +20,7 @@ const featured: FeaturedItem[] = [
   { date: "2026.11", caption: <>built a robotic arm at 5am to film my vlogs</> },
   { date: "2026.09", caption: <>won hack the north with <a href="https://devpost.com/software/house-bot" {...ext}>git irl bot</a></> },
   { date: "2026.08", caption: <>let my friends try their makeup on me in london</> },
+  { date: "2026.07", caption: <>born to dessert, forced to steakhouse</> },
   { date: "2026.05", caption: <>started my first software internship at <a href="https://miovision.com/" {...ext}>miovision</a></> },
   { date: "2026.04", caption: <>hussed away 20 pounds ᕦ(ò_óˇ)ᕤ</> },
   { date: "2026.03", caption: <>built a mac cpu core controller called <a href="https://allocate.awzheng.me/" {...ext}>allocate</a></> },
@@ -37,7 +38,6 @@ const featured: FeaturedItem[] = [
 
 // No photo yet (move into the list above once they have one):
 //   2027.01 Moved to LA to build electric vehicles at Harbinger.
-//   2026.07 Learned Therru’s Song on piano (colonized by Royale High).
 //   2026.02 Scratched my cornea and got nursed by Waterloo’s optometry students.
 //   2025.11 Cooked a Christmas-flavoured sweet & sour pork.
 //   2025.05 Bought drinks for my friends at a Couche-Tard in Montreal.
