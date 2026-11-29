@@ -24,7 +24,7 @@ const lore: LoreItem[] = [
   { date: "2026.07", caption: <>born to dessert, forced to steakhouse</> },
   { date: "2026.05", caption: <>started my first software internship at <a href="https://miovision.com/" {...ext}>miovision</a></> },
   { date: "2026.04", caption: <>hussed away the winter insulation ᕦ(ò_óˇ)ᕤ</> },
-  { date: "2026.03", caption: <>built a mac cpu core controller named <a href="https://allocate.awzheng.me/" {...ext}>allocate</a></> },
+  { date: "2026.03", caption: <>built <a href="https://allocate.awzheng.me/" {...ext}>allocate</a>, a cpu controller verified by rigorous testing</> },
   { date: "2025.10", caption: <>designed the recovery pcb for <a href="https://www.waterloorocketry.com/" {...ext}>waterloo rocketry</a>&rsquo;s world record rocket</> },
   { date: "2025.08", caption: <>visited nara deer park in japan &lt;3</> },
   { date: "2025.06", caption: <>saw stray kids since saja boys aren&#39;t real</> },
@@ -32,7 +32,7 @@ const lore: LoreItem[] = [
   { date: "2025.03", caption: <>sam does arts caught me staring at the climbing gym</> },
   { date: "2024.12", caption: <>ate 12 grapes under the table to no avail</> },
   { date: "2024.06", caption: <>got a questionably short haircut to prove i was locked in...</> },
-  { date: "2024.04", caption: <>came to california for the first time and won deca worlds</> },
+  { date: "2024.04", caption: <>visited california for the first time and won deca worlds</> },
   { date: "2023.08", caption: <>kayaked on emerald lake in british columbia</> },
   { date: "2023.07", caption: <>camped with frogs and friends at shad mcmaster</> },
 ];
