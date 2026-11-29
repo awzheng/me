@@ -3,7 +3,7 @@
 
 import { isValidElement, useState, type ReactNode } from "react";
 
-export type FeaturedItem = { date: string; caption: ReactNode };
+export type LoreItem = { date: string; caption: ReactNode };
 
 // The first link in a caption, if any: its photo then opens that link in a new tab.
 function linkIn(node: ReactNode): string | undefined {
@@ -20,13 +20,13 @@ function linkIn(node: ReactNode): string | undefined {
 // One caption line above a square photo grid. Hovering, focusing or tapping a photo shows its
 // caption; the caption stays on the last photo so links inside it can be clicked.
 // Photos: public/images/memories/<date>-100.webp and -200.webp (1x / 2x).
-export default function Featured({ items }: { items: FeaturedItem[] }) {
+export default function Lore({ items }: { items: LoreItem[] }) {
   const [active, setActive] = useState(0);
   return (
     <>
       {/* Every caption sits in the same grid cell, so the line is as tall as the longest one
           and the photos below never shift when it changes. */}
-      <div className="featured-caption">
+      <div className="lore-caption">
         {items.map((it, i) => (
           <p key={it.date} aria-hidden={i !== active} className={i === active ? "on" : undefined}>
             <span>{it.caption}</span>
@@ -34,7 +34,7 @@ export default function Featured({ items }: { items: FeaturedItem[] }) {
           </p>
         ))}
       </div>
-      <div className="featured-grid">
+      <div className="lore-grid">
         {items.map((it, i) => {
           const href = linkIn(it.caption);
           const tile = {

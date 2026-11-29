@@ -72,7 +72,7 @@ a:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; color: var(
 }
 .intro { margin-top: 1rem; max-width: 34em; }
 /* Text links: one hairline underline */
-.intro a, .featured-caption a {
+.intro a, .lore-caption a {
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--fg) 28%, transparent);
   text-decoration-thickness: 1px;
@@ -80,7 +80,7 @@ a:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; color: var(
   transition: text-decoration-color 0.2s, color 0.2s;
 }
 @media (hover: hover) and (pointer: fine) {
-  .intro a:hover, .featured-caption a:hover { text-decoration-color: currentColor; }
+  .intro a:hover, .lore-caption a:hover { text-decoration-color: currentColor; }
 }
 .socials { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.5rem; color: var(--muted); }
 
@@ -111,30 +111,30 @@ h2 {
   margin-bottom: 0.75rem;
 }
 
-/* Featured: one caption line (sentence left, date right) over a square photo grid.
+/* Lore: one caption line (sentence left, date right) over a square photo grid.
    4 per row, 3 on mobile. Hover/focus: only the border changes, to the accent colour. */
-.featured-caption { display: grid; margin-bottom: 0.75rem; }
-.featured-caption p {
+.lore-caption { display: grid; margin-bottom: 0.75rem; }
+.lore-caption p {
   grid-area: 1 / 1; /* all captions share one cell: height = longest, no layout shift */
   align-self: end; /* short captions hug the photos; spare room goes above */
   display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem;
   visibility: hidden;
 }
-.featured-caption p.on { visibility: visible; }
-.featured-caption time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lore-caption p.on { visibility: visible; }
+.lore-caption time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Customize the grid here:
    --cols   = photos per row
    --gap    = space between photos
    --border = hover border width (drawn over the photo's edge, so it never changes the spacing) */
-.featured-grid {
+.lore-grid {
   --cols: 6;
   --gap: 0.25rem;
   --border: 2px;
   display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: var(--gap);
 }
 @media (max-width: 720px) {
-  .featured-grid { --cols: 4; --gap: 0.1875rem; } /* mobile */
+  .lore-grid { --cols: 4; --gap: 0.1875rem; } /* mobile */
 }
 .tile {
   display: block; padding: 0; background: none; border: 0; cursor: pointer;

@@ -1,5 +1,5 @@
 import ThemeToggle from "./components/ThemeToggle";
-import Featured, { type FeaturedItem } from "./components/Featured";
+import Lore, { type LoreItem } from "./components/Lore";
 
 const socials = [
   // { label: "YouTube", href: "https://youtube.com/@awzheng" },
@@ -11,12 +11,12 @@ const socials = [
 
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-// ─── Featured ───────────────────────────────────────────────────────────────
+// ─── Lore ───────────────────────────────────────────────────────────────────
 // Newest first. Each entry needs a photo: drop the original into public/images/memories/ named
 // by its date (e.g. 2027.01.jpeg) and ask Claude to make the -100/-200 WebPs, or run
 //   cwebp -q 78 -m 6 -resize 100 100 2027.01.jpeg -o 2027.01-100.webp   (crop to square first)
 //   cwebp -q 78 -m 6 -resize 200 200 2027.01.jpeg -o 2027.01-200.webp
-const featured: FeaturedItem[] = [
+const lore: LoreItem[] = [
   { date: "2026.11", caption: <>built a robotic arm at 5am to film my vlogs</> },
   { date: "2026.09", caption: <>won hack the north with <a href="https://devpost.com/software/house-bot" {...ext}>git irl bot</a></> },
   { date: "2026.08", caption: <>let my friends try their makeup on me in london</> },
@@ -70,8 +70,8 @@ export default function Home() {
       </header>
 
       <section>
-        <h2>Featured</h2>
-        <Featured items={featured} />
+        <h2>Lore</h2>
+        <Lore items={lore} />
       </section>
     </main>
   );
