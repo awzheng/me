@@ -3,7 +3,8 @@
 
 import { isValidElement, useState, type ReactNode } from "react";
 
-export type LoreItem = { date: string; caption: ReactNode };
+// img: photo file name when it differs from the date (e.g. a second photo in the same month: "2026.09-1")
+export type LoreItem = { date: string; caption: ReactNode; img?: string };
 
 // The first link in a caption, if any: its photo then opens that link in a new tab.
 function linkIn(node: ReactNode): string | undefined {
@@ -19,7 +20,7 @@ function linkIn(node: ReactNode): string | undefined {
 
 // One caption line above a square photo grid. Hovering, focusing or tapping a photo shows its
 // caption; the caption stays on the last photo so links inside it can be clicked.
-// Photos: public/images/memories/<date>-100.webp and -200.webp (1x / 2x).
+// Photos: public/images/memories/<img or date>-100.webp and -200.webp (1x / 2x).
 export default function Lore({ items }: { items: LoreItem[] }) {
   const [active, setActive] = useState(0);
   return (
@@ -28,7 +29,7 @@ export default function Lore({ items }: { items: LoreItem[] }) {
           and the photos below never shift when it changes. */}
       <div className="lore-caption">
         {items.map((it, i) => (
-          <p key={it.date} aria-hidden={i !== active} className={i === active ? "on" : undefined}>
+          <p key={it.img ?? it.date} aria-hidden={i !== active} className={i === active ? "on" : undefined}>
             <span>{it.caption}</span>
             <time dateTime={it.date.replace(".", "-")}>{it.date}</time>
           </p>
@@ -36,6 +37,7 @@ export default function Lore({ items }: { items: LoreItem[] }) {
       </div>
       <div className="lore-grid">
         {items.map((it, i) => {
+          const src = `/images/memories/${it.img ?? it.date}`;
           const href = linkIn(it.caption);
           const tile = {
             className: "tile",
@@ -45,8 +47,8 @@ export default function Lore({ items }: { items: LoreItem[] }) {
           };
           const img = (
             <img
-              src={`/images/memories/${it.date}-100.webp`}
-              srcSet={`/images/memories/${it.date}-100.webp 1x, /images/memories/${it.date}-200.webp 2x`}
+              src={`${src}-100.webp`}
+              srcSet={`${src}-100.webp 1x, ${src}-200.webp 2x`}
               alt=""
               width={100}
               height={100}
@@ -58,11 +60,11 @@ export default function Lore({ items }: { items: LoreItem[] }) {
           );
           // Linked caption: the photo is a link opening in a new tab. Otherwise: static, selectable.
           return href ? (
-            <a key={it.date} href={href} target="_blank" rel="noopener noreferrer" aria-label={it.date} {...tile}>
+            <a key={src} href={href} target="_blank" rel="noopener noreferrer" aria-label={it.date} {...tile}>
               {img}
             </a>
           ) : (
-            <button key={it.date} type="button" aria-label={it.date} onClick={() => setActive(i)} {...tile}>
+            <button key={src} type="button" aria-label={it.date} onClick={() => setActive(i)} {...tile}>
               {img}
             </button>
           );

@@ -17,23 +17,24 @@ const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 //   cwebp -q 78 -m 6 -resize 100 100 2027.01.jpeg -o 2027.01-100.webp   (crop to square first)
 //   cwebp -q 78 -m 6 -resize 200 200 2027.01.jpeg -o 2027.01-200.webp
 const lore: LoreItem[] = [
-  { date: "2026.11", caption: <>built a robotic arm at 5am to film my vlogs</> },
-  { date: "2026.09", caption: <>won hack the north with <a href="https://devpost.com/software/house-bot" {...ext}>git irl bot</a></> },
-  { date: "2026.08", caption: <>let my friends try their makeup on me in london</> },
+  { date: "2026.11", caption: <>built a robotic arm to film some cozy vlogs</> },
+  { date: "2026.09", caption: <>won at hack the north with <a href="https://devpost.com/software/house-bot" {...ext}>git irl bot</a></> },
+  { date: "2026.09", img: "2026.09-1", caption: <>also won jeff nguyen&rsquo;s heart</> },
+  { date: "2026.08", caption: <>became my friends&rsquo; makeup experiment for an afternoon</> },
   { date: "2026.07", caption: <>born to dessert, forced to steakhouse</> },
   { date: "2026.05", caption: <>started my first software internship at <a href="https://miovision.com/" {...ext}>miovision</a></> },
-  { date: "2026.04", caption: <>hussed away 20 pounds ᕦ(ò_óˇ)ᕤ</> },
-  { date: "2026.03", caption: <>built a mac cpu core controller called <a href="https://allocate.awzheng.me/" {...ext}>allocate</a></> },
+  { date: "2026.04", caption: <>hussed away the winter insulation ᕦ(ò_óˇ)ᕤ</> },
+  { date: "2026.03", caption: <>built a mac cpu core controller named <a href="https://allocate.awzheng.me/" {...ext}>allocate</a></> },
   { date: "2025.10", caption: <>designed the recovery pcb for <a href="https://www.waterloorocketry.com/" {...ext}>waterloo rocketry</a>&rsquo;s world record rocket</> },
-  { date: "2025.08", caption: <>visited nara deer park in japan &lt;33</> },
-  { date: "2025.06", caption: <>saw stray kids in toronto during my phase</> },
-  { date: "2025.04", caption: <>won best bromance for senior yearbook &lt;3</> },
-  { date: "2025.03", caption: <>met sam does arts at rock climbing!</> },
+  { date: "2025.08", caption: <>visited nara deer park in japan &lt;3</> },
+  { date: "2025.06", caption: <>saw stray kids since saja boys aren&#39;t real</> },
+  { date: "2025.04", caption: <>got voted best bromance for senior yearbook</> },
+  { date: "2025.03", caption: <>sam does arts caught me staring at the climbing gym</> },
   { date: "2024.12", caption: <>ate 12 grapes under the table to no avail</> },
   { date: "2024.06", caption: <>got a questionably short haircut to prove i was locked in...</> },
-  { date: "2024.04", caption: <>travelled to california for the first time and won deca worlds</> },
+  { date: "2024.04", caption: <>came to california for the first time and won deca worlds</> },
   { date: "2023.08", caption: <>kayaked on emerald lake in british columbia</> },
-  { date: "2023.07", caption: <>met amazing people at shad mcmaster</> },
+  { date: "2023.07", caption: <>camped with frogs and friends at shad mcmaster</> },
 ];
 
 // No photo yet (move into the list above once they have one):

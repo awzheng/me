@@ -124,17 +124,24 @@ h2 {
 .lore-caption time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Customize the grid here:
-   --cols   = photos per row
-   --gap    = space between photos
-   --border = hover border width (drawn over the photo's edge, so it never changes the spacing) */
+   --cols     = most photos per row (wide screens)
+   --tile-min = smallest a photo may get; as the window narrows, a column drops (6 → 5 → 4 …)
+                whenever photos would shrink below this, so tiles stay small and even
+   --gap      = space between photos
+   --border   = hover border width (drawn over the photo's edge, so it never changes the spacing) */
 .lore-grid {
   --cols: 6;
+  --tile-min: 76px;
   --gap: 0.25rem;
   --border: 2px;
-  display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: var(--gap);
+  display: grid;
+  gap: var(--gap);
+  /* each column is at least --tile-min and at least 1/--cols of the row (so never more than --cols) */
+  grid-template-columns: repeat(auto-fill,
+    minmax(max(var(--tile-min), (100% - (var(--cols) - 1) * var(--gap)) / var(--cols)), 1fr));
 }
 @media (max-width: 720px) {
-  .lore-grid { --cols: 4; --gap: 0.1875rem; } /* mobile */
+  .lore-grid { --gap: 0.1875rem; } /* mobile */
 }
 .tile {
   display: block; padding: 0; background: none; border: 0; cursor: pointer;
@@ -146,9 +153,9 @@ h2 {
 @media (hover: hover) and (pointer: fine) {
   .tile:hover { outline-color: var(--accent); }
 }
-@media (hover: none) {
-  .tile[aria-current="true"] { outline-color: var(--accent); } /* touch: mark the tapped photo */
-}
+/* The photo whose caption is showing keeps the accent edge (the newest one on load),
+   hinting that photos and caption are linked. */
+.tile[aria-current="true"] { outline-color: var(--accent); }
 .tile:focus-visible { outline: var(--border) solid var(--accent); outline-offset: calc(-1 * var(--border)); }
 @media (prefers-reduced-motion: reduce) {
   .tile { transition: none; }
