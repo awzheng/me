@@ -26,9 +26,9 @@ function Memory({ img, children }: { img: string; children: ReactNode }) {
   );
 }
 
-// ─── Chronicle ──────────────────────────────────────────────────────────────
+// ─── Lore ───────────────────────────────────────────────────────────────────
 // One line per entry, newest first: [date, sentence]. Add or remove lines freely.
-const chronicle: [string, ReactNode][] = [
+const lore: [string, ReactNode][] = [
   ["2027.01", <>Moved to LA to build electric vehicles at <a href="https://harbingermotors.com/" {...ext}>Harbinger</a>.</>],
   ["2026.11", <>Built a <Memory img="2026.11">robotic arm</Memory> to help film my vlogs.</>],
   ["2026.09", <>Won Hack the North with <a href="https://devpost.com/software/house-bot" {...ext}>Git IRL Bot</a>.</>],
@@ -87,9 +87,9 @@ export default function Home() {
       </header>
 
       <section>
-        <h2>Chronicle</h2>
-        <ol className="chronicle">
-          {chronicle.map(([m, text], i) => (
+        <h2>Lore</h2>
+        <ol className="lore">
+          {lore.map(([m, text], i) => (
             <li className="entry" key={`${m}-${i}`}>
               <time dateTime={m.replace(".", "-")}>{m}</time>
               <p>{text}</p>
@@ -108,7 +108,7 @@ export default function Home() {
             </li>
           ))}
         </ol>
-        {chronicle.length > 10 && <ShowMore />}
+        {lore.length > 10 && <ShowMore />}
       </section>
     </main>
   );

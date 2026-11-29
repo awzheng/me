@@ -112,8 +112,8 @@ h2 {
   margin-bottom: 0.75rem;
 }
 
-/* Chronicle: newest first. Desktop: the date hangs in the left margin; mobile: its own column. */
-.chronicle { list-style: none; }
+/* Lore: newest first. Desktop: the date hangs in the left margin; mobile: its own column. */
+.lore { list-style: none; }
 .entry {
   --row-pad: 0.125rem; /* spacing between months; the date follows it automatically */
   position: relative;
@@ -131,7 +131,7 @@ h2 {
 
 /* Show more: only the first 10 entries until expanded. To change the count, edit the 11 here
    and the 10 in page.tsx. */
-.chronicle:not([data-expanded]) .entry:nth-child(n + 11) { display: none; }
+.lore:not([data-expanded]) .entry:nth-child(n + 11) { display: none; }
 .show-more {
   position: relative;
   margin-top: 0.5rem;
