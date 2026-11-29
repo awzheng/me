@@ -52,7 +52,7 @@ const lore: [string, ReactNode][] = [
   ["2023.07", <>Met amazing people at <Memory img="2023.07">Shad McMaster</Memory>.</>],
   ["2023.06", <>Dressed up as Tate McRae for a high school presentation.</>],
   ["2022.12", <>Got disqualified from DECA.</>],
-  ["2022.07", <>Lost my first (and last) 50/50.</>],
+  ["2022.07", <>Lost my last 50/50.</>],
   ["2022.01", <>Won my first 50/50.</>],
   ["2021.10", <>Learned my favourite songs on the guitar.</>],
 ];
