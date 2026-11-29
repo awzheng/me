@@ -37,7 +37,7 @@ const lore: [string, ReactNode][] = [
   ["2026.05", <>Started my first software internship at <a href="https://miovision.com/" {...ext}>Miovision</a>.</>],
   ["2026.04", <>Made up my mind and <Memory img="2026.04">lost 20 pounds</Memory>.</>],
   ["2026.03", <>Built a Mac CPU core controller called <a href="https://allocate.awzheng.me/" {...ext}>Allocate</a>.</>],
-  ["2026.02", <>Scratched my cornea and got saved by Waterloo&rsquo;s lovely optometry students.</>],
+  ["2026.02", <>Scratched my cornea and got nursed by Waterloo&rsquo;s optometry students.</>],
   ["2025.11", <>Cooked a Christmas-flavoured sweet & sour pork.</>],
   ["2025.10", <>Designed the recovery circuit board for <a href="https://www.waterloorocketry.com/" {...ext}>Waterloo Rocketry</a>&rsquo;s world record rocket.</>],
   ["2025.08", <>Visited <Memory img="2025.08">Nara deer park</Memory> in Japan.</>],
