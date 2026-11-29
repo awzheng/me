@@ -2,9 +2,9 @@ import ThemeToggle from "./components/ThemeToggle";
 import Featured, { type FeaturedItem } from "./components/Featured";
 
 const socials = [
-  { label: "YouTube", href: "https://youtube.com/@awzheng" },
+  // { label: "YouTube", href: "https://youtube.com/@awzheng" },
   { label: "GitHub", href: "https://github.com/awzheng" },
-  { label: "X", href: "https://x.com/awzheng_" },
+  // { label: "X", href: "https://x.com/awzheng_" },
   { label: "LinkedIn", href: "https://linkedin.com/in/andrewzheng2007" },
   { label: "Email", href: "mailto:andrew.zheng1@uwaterloo.ca" },
 ];
