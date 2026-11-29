@@ -71,17 +71,16 @@ a:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; color: var(
   line-height: 1.1;
 }
 .intro { margin-top: 1rem; max-width: 34em; }
-/* Text links and memory phrases share one hairline underline; memories are dashed */
-.intro a, .entry p a, .memory {
+/* Text links: one hairline underline */
+.intro a, .featured-caption a {
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--fg) 28%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition: text-decoration-color 0.2s, color 0.2s;
 }
-.memory { text-decoration-style: dashed; }
 @media (hover: hover) and (pointer: fine) {
-  .intro a:hover, .entry p a:hover, .memory:hover { color: var(--accent); text-decoration-color: currentColor; }
+  .intro a:hover, .featured-caption a:hover { text-decoration-color: currentColor; }
 }
 .socials { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.5rem; color: var(--muted); }
 
@@ -112,122 +111,45 @@ h2 {
   margin-bottom: 0.75rem;
 }
 
-/* Lore: newest first. Desktop: the date hangs in the left margin; mobile: its own column. */
-.lore { list-style: none; }
-.entry {
-  --row-pad: 0.125rem; /* spacing between months; the date follows it automatically */
-  position: relative;
-  padding: var(--row-pad) 0;
+/* Featured: one caption line (sentence left, date right) over a square photo grid.
+   4 per row, 3 on mobile. Hover/focus: only the border changes, to the accent colour. */
+.featured-caption { display: grid; margin-bottom: 0.75rem; }
+.featured-caption p {
+  grid-area: 1 / 1; /* all captions share one cell: height = longest, no layout shift */
+  align-self: end; /* short captions hug the photos; spare room goes above */
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem;
+  visibility: hidden;
 }
-.entry time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.entry:has(.vlogs) + .entry { margin-top: 1rem; }
-@media (min-width: 721px) {
-  .entry time { position: absolute; top: var(--row-pad); right: 100%; margin-right: 1rem; }
+.featured-caption p.on { visibility: visible; }
+.featured-caption time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Customize the grid here:
+   --cols   = photos per row
+   --gap    = space between photos
+   --border = hover border width (drawn over the photo's edge, so it never changes the spacing) */
+.featured-grid {
+  --cols: 6;
+  --gap: 0.25rem;
+  --border: 2px;
+  display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: var(--gap);
 }
 @media (max-width: 720px) {
-  .entry { display: grid; grid-template-columns: 4.25rem 1fr; }
-  .entry .vlogs { grid-column: 1 / -1; }
+  .featured-grid { --cols: 4; --gap: 0.1875rem; } /* mobile */
 }
-
-/* Show more: only the first 10 entries until expanded. To change the count, edit the 11 here
-   and the 10 in page.tsx. */
-.lore:not([data-expanded]) .entry:nth-child(n + 11) { display: none; }
-.show-more {
-  position: relative;
-  margin-top: 0.5rem;
-  display: block; /* its own line */
-  font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer;
-  text-decoration: underline transparent; /* same hairline as links, shown on hover */
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  transition: color 0.2s, text-decoration-color 0.2s;
+.tile {
+  display: block; padding: 0; background: none; border: 0; cursor: pointer;
+  outline: var(--border) solid transparent; outline-offset: calc(-1 * var(--border)); /* polaroid edge, hover only */
+  transition: outline-color 0.15s;
 }
-.show-more::after { content: ""; position: absolute; inset: -0.75rem -1.5rem; } /* big invisible hit area */
+.tile img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--line); }
+.tile img { -webkit-touch-callout: none; user-select: none; } /* no long-press image menu on iOS */
 @media (hover: hover) and (pointer: fine) {
-  .show-more:hover { color: var(--accent); text-decoration-color: currentColor; }
+  .tile:hover { outline-color: var(--accent); }
 }
-.show-more:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; color: var(--accent); text-decoration-color: currentColor; }
-@media (max-width: 720px) {
-  .show-more { margin-left: 4.25rem; } /* line up with the sentences, not the dates */
-}
-
-/* Memory: a phrase that previews a photo. The frame is display:none (so the image never
-   downloads) until hover/focus, then fades in. */
-.memory { position: relative; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: default; }
-.memory:focus { color: var(--accent); text-decoration-color: currentColor; } /* tap = open, coloured like hover */
-.memory:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; }
-.memory-frame {
-  display: none;
-  position: absolute; z-index: 10;
-  bottom: calc(100% + 0.5rem); left: 50%; /* centred over the phrase */
-  width: 120px; aspect-ratio: 1;
-  /* charcoal border separates the photo from the text it covers; soft shadow lifts it */
-  border: 1px solid var(--bg); overflow: hidden;
-  box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.6);
-  background: var(--line); /* shows for the instant before the photo arrives */
-  pointer-events: none;
-  opacity: 0; transform: translate(-50%, 4px);
-  transition: opacity 0.2s ease, transform 0.2s ease, display 0.2s allow-discrete;
-}
-.memory-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.memory:hover .memory-frame, .memory:focus .memory-frame { display: block; opacity: 1; transform: translate(-50%, 0); }
-@starting-style {
-  .memory:hover .memory-frame, .memory:focus .memory-frame { opacity: 0; transform: translate(-50%, 4px); }
-}
-/* Vlogs: 2-up; title rises over an accent-tinted scrim on hover/focus, always shown on touch */
-.vlogs {
-  list-style: none;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.75rem;
-  margin-top: 0.625rem;
-}
-.vlog a {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  border-radius: 3px;
-  background: var(--line);
-}
-.vlog img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-}
-.vlog a::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top,
-    color-mix(in srgb, color-mix(in srgb, var(--accent) 18%, var(--bg)) 92%, transparent) 0%,
-    color-mix(in srgb, color-mix(in srgb, var(--accent) 18%, var(--bg)) 50%, transparent) 40%,
-    transparent 70%);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-}
-.vlog .t {
-  position: absolute;
-  left: 0.875rem;
-  right: 0.875rem;
-  bottom: 0.625rem;
-  z-index: 1;
-  font-size: 0.875rem;
-  line-height: 1.3;
-  color: var(--fg);
-  text-shadow: 0 1px 8px color-mix(in srgb, var(--bg) 50%, transparent);
-  opacity: 0;
-  transform: translateY(3px);
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-.vlog a:hover::after, .vlog a:focus-visible::after,
-.vlog a:hover .t, .vlog a:focus-visible .t { opacity: 1; transform: none; }
-.vlog a:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; text-decoration: none; }
 @media (hover: none) {
-  .vlog a::after, .vlog .t { opacity: 1; transform: none; }
-  .vlog .t { left: 0.625rem; bottom: 0.5rem; }
+  .tile[aria-current="true"] { outline-color: var(--accent); } /* touch: mark the tapped photo */
 }
+.tile:focus-visible { outline: var(--border) solid var(--accent); outline-offset: calc(-1 * var(--border)); }
 @media (prefers-reduced-motion: reduce) {
-  .memory-frame, .vlog a::after, .vlog .t { transition: none; }
+  .tile { transition: none; }
 }

@@ -1,0 +1,73 @@
+/* eslint-disable @next/next/no-img-element */
+"use client";
+
+import { isValidElement, useState, type ReactNode } from "react";
+
+export type FeaturedItem = { date: string; caption: ReactNode };
+
+// The first link in a caption, if any: its photo then opens that link in a new tab.
+function linkIn(node: ReactNode): string | undefined {
+  if (Array.isArray(node)) {
+    for (const n of node) {
+      const href = linkIn(n);
+      if (href) return href;
+    }
+  } else if (isValidElement<{ href?: string; children?: ReactNode }>(node)) {
+    return node.type === "a" ? node.props.href : linkIn(node.props.children);
+  }
+}
+
+// One caption line above a square photo grid. Hovering, focusing or tapping a photo shows its
+// caption; the caption stays on the last photo so links inside it can be clicked.
+// Photos: public/images/memories/<date>-100.webp and -200.webp (1x / 2x).
+export default function Featured({ items }: { items: FeaturedItem[] }) {
+  const [active, setActive] = useState(0);
+  return (
+    <>
+      {/* Every caption sits in the same grid cell, so the line is as tall as the longest one
+          and the photos below never shift when it changes. */}
+      <div className="featured-caption">
+        {items.map((it, i) => (
+          <p key={it.date} aria-hidden={i !== active} className={i === active ? "on" : undefined}>
+            <span>{it.caption}</span>
+            <time dateTime={it.date.replace(".", "-")}>{it.date}</time>
+          </p>
+        ))}
+      </div>
+      <div className="featured-grid">
+        {items.map((it, i) => {
+          const href = linkIn(it.caption);
+          const tile = {
+            className: "tile",
+            "aria-current": i === active,
+            onPointerEnter: () => setActive(i),
+            onFocus: () => setActive(i),
+          };
+          const img = (
+            <img
+              src={`/images/memories/${it.date}-100.webp`}
+              srcSet={`/images/memories/${it.date}-100.webp 1x, /images/memories/${it.date}-200.webp 2x`}
+              alt=""
+              width={100}
+              height={100}
+              loading={i < 8 ? "eager" : "lazy"}
+              decoding="async"
+              draggable={false}
+              onContextMenu={(e) => e.preventDefault()} // no "Open image in new tab" / "Save image"
+            />
+          );
+          // Linked caption: the photo is a link opening in a new tab. Otherwise: static, selectable.
+          return href ? (
+            <a key={it.date} href={href} target="_blank" rel="noopener noreferrer" aria-label={it.date} {...tile}>
+              {img}
+            </a>
+          ) : (
+            <button key={it.date} type="button" aria-label={it.date} onClick={() => setActive(i)} {...tile}>
+              {img}
+            </button>
+          );
+        })}
+      </div>
+    </>
+  );
+}
