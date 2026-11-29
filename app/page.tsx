@@ -2,20 +2,20 @@
 import ThemeToggle from "./components/ThemeToggle";
 
 const socials = [
-  { label: "X", href: "https://x.com/awzheng_" },
-  // { label: "YouTube", href: "https://youtube.com/@awzheng" },
-  { label: "LinkedIn", href: "https://linkedin.com/in/andrewzheng2007" },
+  { label: "YouTube", href: "https://youtube.com/@awzheng" },
   { label: "GitHub", href: "https://github.com/awzheng" },
+  { label: "X", href: "https://x.com/awzheng_" },
+  { label: "LinkedIn", href: "https://linkedin.com/in/andrewzheng2007" },
   { label: "Email", href: "mailto:andrew.zheng1@uwaterloo.ca" },
 ];
 
 type Vlog = { title: string; href: string; image: string };
-type Chapter = { numeral: string; title: string; place: string; href: string; vlogs?: Vlog[] };
+type Experience = { numeral: string; title: string; place: string; href: string; vlogs?: Vlog[] };
 
-// Each role is a chapter, newest first. Vlogs belong to the chapter they were filmed in.
+// Each role, newest first. Vlogs belong to the role they were filmed during.
 // Thumbnails: 640px-wide WebP in public/images/vlogs/, e.g.
 //   cwebp -q 80 -m 6 -resize 640 0 frame.png -o public/images/vlogs/week-1.webp
-const chapters: Chapter[] = [
+const experience: Experience[] = [
   {
     numeral: "II", title: "Harbinger", place: "Los Angeles, USA", href: "https://harbingermotors.com/",
     // PLACEHOLDERS (commented out to preview the shipped look):
@@ -30,8 +30,8 @@ const chapters: Chapter[] = [
   { numeral: "Ø", title: "Waterloo Rocketry", place: "Waterloo, Canada", href: "https://www.waterloorocketry.com/" },
 ];
 
-// Side projects between chapters
-const interludes = [
+// Personal projects
+const projects = [
   { title: "Git IRL Bot", description: "Winner, Hack the North 2026", href: "https://devpost.com/software/house-bot" },
   { title: "Allocate", description: "macOS CPU Fleet Controller", href: "https://allocate.awzheng.me/" },
 ];
@@ -47,10 +47,9 @@ export default function Home() {
           <ThemeToggle />
         </div>
         <p className="intro">
-          I study Computer Engineering at the{" "}
-          <a href="https://uwaterloo.ca/electrical-computer-engineering/" {...ext}>University of Waterloo</a>. In
-          January, I&rsquo;m moving to Los Angeles to build systems software at{" "}
-          <a href="https://harbingermotors.com/" {...ext}>Harbinger</a>.
+          I started Computer Engineering at {" "}
+          <a href="https://uwaterloo.ca/electrical-computer-engineering/" {...ext}>UWaterloo</a> in 2025.
+          A year later, I moved to LA to build electric vehicles.
         </p>
         <nav className="socials" aria-label="Social links">
           {socials.map((s) => (
@@ -63,8 +62,8 @@ export default function Home() {
 
       <section>
         <h2>Archive</h2>
-        {chapters.map((c) => (
-          <div className="chapter" key={c.title}>
+        {experience.map((c) => (
+          <div className="experience" key={c.title}>
             <div className="row">
               <span className="num" aria-hidden="true">{c.numeral}</span>
               <a className="title" href={c.href} {...ext}>{c.title}</a>
@@ -85,8 +84,8 @@ export default function Home() {
           </div>
         ))}
 
-        <div className="interludes">
-          {interludes.map((p) => (
+        <div className="projects">
+          {projects.map((p) => (
             <div className="row" key={p.title}>
               <a className="title" href={p.href} {...ext}>{p.title}</a>
               <span className="meta">{p.description}</span>
