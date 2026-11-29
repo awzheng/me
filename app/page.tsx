@@ -30,7 +30,7 @@ const featured: FeaturedItem[] = [
   { date: "2025.04", caption: <>won best bromance for senior yearbook &lt;3</> },
   { date: "2025.03", caption: <>met sam does arts at rock climbing!</> },
   { date: "2024.12", caption: <>ate 12 grapes under the table to no avail</> },
-  { date: "2024.06", caption: <>got a questionably short haircut to prove i was locked in T-T</> },
+  { date: "2024.06", caption: <>got a questionably short haircut to prove i was locked in...</> },
   { date: "2024.04", caption: <>travelled to california for the first time and won deca worlds</> },
   { date: "2023.08", caption: <>kayaked on emerald lake in british columbia</> },
   { date: "2023.07", caption: <>met amazing people at shad mcmaster</> },
