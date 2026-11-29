@@ -17,7 +17,6 @@
   --gutter: clamp(1.25rem, 5vw, 2.5rem);
   color-scheme: dark;
 }
-:root[data-icon="1"] { --accent: #4cc3f2; }
 :root[data-icon="2"] { --accent: #76c4a9; }
 :root[data-icon="3"] { --accent: #b18fc2; }
 :root[data-icon="4"] { --accent: #a4ca39; }
@@ -40,7 +39,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: Arial, Helvetica, sans-serif;
-  font-size: 1rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -57,8 +56,6 @@ a { color: inherit; text-decoration: none; }
 }
 a:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
-.muted { color: var(--muted); }
-
 /* Header */
 .head {
   display: flex;
@@ -74,15 +71,17 @@ a:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; color: var(
   line-height: 1.1;
 }
 .intro { margin-top: 1rem; max-width: 34em; }
-.intro a {
+/* Text links and memory phrases share one hairline underline; memories are dashed */
+.intro a, .entry p a, .memory {
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--fg) 28%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   transition: text-decoration-color 0.2s, color 0.2s;
 }
+.memory { text-decoration-style: dashed; }
 @media (hover: hover) and (pointer: fine) {
-  .intro a:hover { text-decoration-color: currentColor; }
+  .intro a:hover, .entry p a:hover, .memory:hover { color: var(--accent); text-decoration-color: currentColor; }
 }
 .socials { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 0.5rem; color: var(--muted); }
 
@@ -113,29 +112,68 @@ h2 {
   margin-bottom: 0.75rem;
 }
 
-/* Archive: each role gets a roman numeral; its vlogs sit beneath it */
-.experience:has(.vlogs) + .experience { margin-top: 1.5rem; }
-.projects { margin-top: 0.75rem; } /* the one extra gap: work vs. personal projects */
-.row {
+/* Chronicle: newest first. Desktop: the date hangs in the left margin; mobile: its own column. */
+.chronicle { list-style: none; }
+.entry {
+  --row-pad: 0.125rem; /* spacing between months; the date follows it automatically */
   position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 0.25rem 1.5rem;
-  --row-pad: 0.125rem; /* spacing among experiences/projects; numerals follow it automatically */
   padding: var(--row-pad) 0;
 }
-.row .title { font-weight: 400; } /* not bold: the cream vs. grey meta is enough contrast */
-.row .meta { color: var(--muted); text-align: right; }
-.vlog .t { font-family: "Hanyi WenHei", Arial, sans-serif; }
-.num { color: var(--muted); }
-/* Mobile: numeral as its own column; desktop: numeral hangs in the left margin */
-@media (max-width: 720px) {
-  .row:has(.num) { grid-template-columns: 1.25rem 1fr auto; column-gap: 0.5rem; }
-}
+.entry time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.entry:has(.vlogs) + .entry { margin-top: 1rem; }
 @media (min-width: 721px) {
-  .row .num { position: absolute; top: var(--row-pad); right: 100%; margin-right: 1rem; text-align: right; }
+  .entry time { position: absolute; top: var(--row-pad); right: 100%; margin-right: 1rem; }
+}
+@media (max-width: 720px) {
+  .entry { display: grid; grid-template-columns: 4.25rem 1fr; }
+  .entry .vlogs { grid-column: 1 / -1; }
 }
 
+/* Show more: only the first 10 entries until expanded. To change the count, edit the 11 here
+   and the 10 in page.tsx. */
+.chronicle:not([data-expanded]) .entry:nth-child(n + 11) { display: none; }
+.show-more {
+  position: relative;
+  margin-top: 0.5rem;
+  display: block; /* its own line */
+  font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer;
+  text-decoration: underline transparent; /* same hairline as links, shown on hover */
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.show-more::after { content: ""; position: absolute; inset: -0.75rem -1.5rem; } /* big invisible hit area */
+@media (hover: hover) and (pointer: fine) {
+  .show-more:hover { color: var(--accent); text-decoration-color: currentColor; }
+}
+.show-more:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; color: var(--accent); text-decoration-color: currentColor; }
+@media (max-width: 720px) {
+  .show-more { margin-left: 4.25rem; } /* line up with the sentences, not the dates */
+}
+
+/* Memory: a phrase that previews a photo. The frame is display:none (so the image never
+   downloads) until hover/focus, then fades in. */
+.memory { position: relative; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: default; }
+.memory:focus { color: var(--accent); text-decoration-color: currentColor; } /* tap = open, coloured like hover */
+.memory:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; }
+.memory-frame {
+  display: none;
+  position: absolute; z-index: 10;
+  bottom: calc(100% + 0.5rem); left: 50%; /* centred over the phrase */
+  width: 120px; aspect-ratio: 1;
+  /* charcoal border separates the photo from the text it covers; soft shadow lifts it */
+  border: 1px solid var(--bg); overflow: hidden;
+  box-shadow: 0 8px 24px -8px rgb(0 0 0 / 0.6);
+  background: var(--line); /* shows for the instant before the photo arrives */
+  pointer-events: none;
+  opacity: 0; transform: translate(-50%, 4px);
+  transition: opacity 0.2s ease, transform 0.2s ease, display 0.2s allow-discrete;
+}
+.memory-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.memory:hover .memory-frame, .memory:focus .memory-frame { display: block; opacity: 1; transform: translate(-50%, 0); }
+@starting-style {
+  .memory:hover .memory-frame, .memory:focus .memory-frame { opacity: 0; transform: translate(-50%, 4px); }
+}
 /* Vlogs: 2-up; title rises over an accent-tinted scrim on hover/focus, always shown on touch */
 .vlogs {
   list-style: none;
@@ -185,12 +223,11 @@ h2 {
 }
 .vlog a:hover::after, .vlog a:focus-visible::after,
 .vlog a:hover .t, .vlog a:focus-visible .t { opacity: 1; transform: none; }
-.vlog a:hover .t { color: var(--fg); }
 .vlog a:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; text-decoration: none; }
 @media (hover: none) {
   .vlog a::after, .vlog .t { opacity: 1; transform: none; }
   .vlog .t { left: 0.625rem; bottom: 0.5rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .vlog a::after, .vlog .t { transition: none; }
+  .memory-frame, .vlog a::after, .vlog .t { transition: none; }
 }
