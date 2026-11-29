@@ -29,11 +29,11 @@ function Memory({ img, children }: { img: string; children: ReactNode }) {
 // ─── Lore ───────────────────────────────────────────────────────────────────
 // One line per entry, newest first: [date, sentence]. Add or remove lines freely.
 const lore: [string, ReactNode][] = [
-  ["2027.01", <>Moved to LA to build electric vehicles at <a href="https://harbingermotors.com/" {...ext}>Harbinger</a>.</>],
+  // ["2027.01", <>Moved to LA to build electric vehicles at <a href="https://harbingermotors.com/" {...ext}>Harbinger</a>.</>],
   ["2026.11", <>Built a <Memory img="2026.11">robotic arm</Memory> to help film my vlogs.</>],
   ["2026.09", <>Won Hack the North with <a href="https://devpost.com/software/house-bot" {...ext}>Git IRL Bot</a>.</>],
   ["2026.08", <>Let my friends try their <Memory img="2026.08">makeup on me</Memory> in London.</>],
-  ["2026.07", <>Learned Therru&rsquo;s Song on piano (also from Royale High).</>],
+  ["2026.07", <>Learned Therru&rsquo;s Song on piano (colonized by Royale High).</>],
   ["2026.05", <>Started my first software internship at <a href="https://miovision.com/" {...ext}>Miovision</a>.</>],
   ["2026.04", <>Made up my mind and <Memory img="2026.04">lost 20 pounds</Memory>.</>],
   ["2026.03", <>Built a Mac CPU core controller called <a href="https://allocate.awzheng.me/" {...ext}>Allocate</a>.</>],
@@ -74,8 +74,8 @@ export default function Home() {
         </div>
         <p className="intro">
           I started Computer Engineering at {" "} {/* don't remove a space from this line. it messes up the formatting */}
-          <a href="https://uwaterloo.ca/electrical-computer-engineering/" {...ext}>UWaterloo</a> in 2025.
-          Soon, I'll move to California for a few months of work.
+          <a href="https://uwaterloo.ca/electrical-computer-engineering/" {...ext}>UWaterloo</a> in 2025,
+          and soon I’ll get to call Southern California home for a few months.
         </p>
         <nav className="socials" aria-label="Social links">
           {socials.map((s) => (
