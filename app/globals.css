@@ -11,18 +11,22 @@
   /* Film: neutral graphite, cream text */
   --bg: #1c1b1a;
   --fg: #ebe6dc;
-  --muted: #a6a198;
+  --muted: #b8b2a8;
   --line: #312f2c;
-  --accent: #4cc3f2;
+  --accent: #75b9db; /* Hydro · cerulean (default) */
   --gutter: clamp(1.25rem, 5vw, 2.5rem);
   color-scheme: dark;
 }
-:root[data-icon="2"] { --accent: #76c4a9; }
-:root[data-icon="3"] { --accent: #b18fc2; }
-:root[data-icon="4"] { --accent: #a4ca39; }
-:root[data-icon="5"] { --accent: #a0d8e5; }
-:root[data-icon="6"] { --accent: #fbb631; }
-:root[data-icon="7"] { --accent: #f07a37; }
+/* Element accents: earthy pigments on warm film, in colour-wheel order (each click is one
+   neighbouring hue step; Cryo wraps back to Hydro). One lightness band (OKLCH L 75–81%),
+   chroma ≤ 0.106 (the photos' 95th percentile, so accents never out-shout the photos),
+   all ≥ APCA Lc 58 on --bg. Icons in toggle-icons/ are recoloured to match, same numbering. */
+:root[data-icon="2"] { --accent: #c2a5d7; } /* Electro · wisteria */
+:root[data-icon="3"] { --accent: #ea9d7b; } /* Pyro · ember */
+:root[data-icon="4"] { --accent: #d5b576; } /* Geo · honey */
+:root[data-icon="5"] { --accent: #a8c581; } /* Dendro · matcha */
+:root[data-icon="6"] { --accent: #84bea7; } /* Anemo · sage */
+:root[data-icon="7"] { --accent: #9ccbd8; } /* Cryo · frost */
 
 ::selection {
   background: color-mix(in srgb, var(--accent) 30%, transparent);

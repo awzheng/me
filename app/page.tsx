@@ -1,6 +1,5 @@
 import ThemeToggle from "./components/ThemeToggle";
 import Lore, { type LoreItem } from "./components/Lore";
-
 const socials = [
   // { label: "YouTube", href: "https://youtube.com/@awzheng" },
   { label: "GitHub", href: "https://github.com/awzheng" },
@@ -14,8 +13,8 @@ const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 // ─── Lore ───────────────────────────────────────────────────────────────────
 // Newest first. Each entry needs a photo: drop the original into public/images/memories/ named
 // by its date (e.g. 2027.01.jpeg) and ask Claude to make the -100/-200 WebPs, or run
-//   cwebp -q 78 -m 6 -resize 100 100 2027.01.jpeg -o 2027.01-100.webp   (crop to square first)
-//   cwebp -q 78 -m 6 -resize 200 200 2027.01.jpeg -o 2027.01-200.webp
+//   cwebp -q 78 -m 6 -sharp_yuv -resize 100 100 2027.01.jpeg -o 2027.01-100.webp   (crop to square first)
+//   cwebp -q 78 -m 6 -sharp_yuv -resize 200 200 2027.01.jpeg -o 2027.01-200.webp
 const lore: LoreItem[] = [
   { date: "2026.11", caption: <>built a robotic arm to film some cozy vlogs</> },
   { date: "2026.09", caption: <>won at hack the north with <a href="https://devpost.com/software/house-bot" {...ext}>git irl bot</a></> },
@@ -24,11 +23,11 @@ const lore: LoreItem[] = [
   { date: "2026.07", caption: <>born to dessert, forced to steakhouse</> },
   { date: "2026.05", caption: <>started my first software internship at <a href="https://miovision.com/" {...ext}>miovision</a></> },
   { date: "2026.04", caption: <>hussed away the winter insulation ᕦ(ò_óˇ)ᕤ</> },
-  { date: "2026.03", caption: <>built <a href="https://allocate.awzheng.me/" {...ext}>allocate</a>, a cpu controller verified by rigorous testing</> },
+  { date: "2026.03", caption: <>built <a href="https://allocate.awzheng.me/" {...ext}>allocate</a>, a cpu controller verified with rigorous testing</> },
   { date: "2025.10", caption: <>designed the recovery pcb for <a href="https://www.waterloorocketry.com/" {...ext}>waterloo rocketry</a>&rsquo;s world record rocket</> },
   { date: "2025.08", caption: <>visited nara deer park in japan &lt;3</> },
   { date: "2025.06", caption: <>saw stray kids since saja boys aren&#39;t real</> },
-  { date: "2025.04", caption: <>got voted best bromance for senior yearbook</> },
+  { date: "2025.04", caption: <>voted best bromance for senior yearbook</> },
   { date: "2025.03", caption: <>sam does arts caught me staring at the climbing gym</> },
   { date: "2024.12", caption: <>ate 12 grapes under the table to no avail</> },
   { date: "2024.06", caption: <>got a questionably short haircut to prove i was locked in...</> },

@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { isValidElement, useState, type ReactNode } from "react";
+import { isValidElement, useEffect, useState, type ReactNode } from "react";
 
 // img: photo file name when it differs from the date (e.g. a second photo in the same month: "2026.09-1")
 export type LoreItem = { date: string; caption: ReactNode; img?: string };
@@ -23,6 +23,25 @@ function linkIn(node: ReactNode): string | undefined {
 // Photos: public/images/memories/<img or date>-100.webp and -200.webp (1x / 2x).
 export default function Lore({ items }: { items: LoreItem[] }) {
   const [active, setActive] = useState(0);
+  // Regular (1x) screens load the 100px photos. Browsers don't re-pick srcset on pinch zoom, so
+  // the first time the page is pinch-zoomed, fetch + decode every 200px photo in the background
+  // and only then swap them in: no extra bytes unless someone zooms, and no flash when it swaps.
+  const [sharp, setSharp] = useState(false);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv || window.devicePixelRatio >= 2) return; // Retina already gets 200px
+    const onZoom = () => {
+      if (vv.scale <= 1.05) return;
+      vv.removeEventListener("resize", onZoom);
+      Promise.all(items.map((it) => {
+        const img = new Image();
+        img.src = `/images/memories/${it.img ?? it.date}-200.webp`;
+        return img.decode().catch(() => {});
+      })).then(() => setSharp(true));
+    };
+    vv.addEventListener("resize", onZoom);
+    return () => vv.removeEventListener("resize", onZoom);
+  }, [items]);
   return (
     <>
       {/* Every caption sits in the same grid cell, so the line is as tall as the longest one
@@ -48,7 +67,7 @@ export default function Lore({ items }: { items: LoreItem[] }) {
           const img = (
             <img
               src={`${src}-100.webp`}
-              srcSet={`${src}-100.webp 1x, ${src}-200.webp 2x`}
+              srcSet={sharp ? `${src}-200.webp` : `${src}-100.webp 1x, ${src}-200.webp 2x`}
               alt=""
               width={100}
               height={100}

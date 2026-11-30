@@ -17,8 +17,7 @@ export const viewport = {
 // in globals.css) until Hanyi WenHei is ready or 3s pass, after which it falls back to Arial.
 const INIT_SCRIPT = `(function(){
 var d=document.documentElement;
-try{var n=+localStorage.getItem("toggle-icon");d.dataset.icon=n>=1&&n<=7?n:1}catch(e){}
-d.classList.add("fonts-loading");
+try{var n=+localStorage.getItem("toggle-icon");d.dataset.icon=n>=1&&n<=7?n:1}catch(e){}d.classList.add("fonts-loading");
 var show=function(){d.classList.remove("fonts-loading")};
 setTimeout(show,3000);
 document.addEventListener("DOMContentLoaded",function(){document.fonts.load('1em "Hanyi WenHei"').then(show,show)});
