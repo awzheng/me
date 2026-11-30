@@ -1,22 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { isValidElement, useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 
 // img: photo file name when it differs from the date (e.g. a second photo in the same month: "2026.09-1")
-export type LoreItem = { date: string; caption: ReactNode; img?: string };
-
-// The first link in a caption, if any: its photo then opens that link in a new tab.
-function linkIn(node: ReactNode): string | undefined {
-  if (Array.isArray(node)) {
-    for (const n of node) {
-      const href = linkIn(n);
-      if (href) return href;
-    }
-  } else if (isValidElement<{ href?: string; children?: ReactNode }>(node)) {
-    return node.type === "a" ? node.props.href : linkIn(node.props.children);
-  }
-}
+// href: the caption's first link, found on the server by linkIn() in page.tsx; the photo opens it.
+export type LoreItem = { date: string; caption: ReactNode; img?: string; href?: string };
 
 // One caption line above a square photo grid. Hovering, focusing or tapping a photo shows its
 // caption; the caption stays on the last photo so links inside it can be clicked.
@@ -57,7 +46,7 @@ export default function Lore({ items }: { items: LoreItem[] }) {
       <div className="lore-grid">
         {items.map((it, i) => {
           const src = `/images/memories/${it.img ?? it.date}`;
-          const href = linkIn(it.caption);
+          const href = it.href;
           const tile = {
             className: "tile",
             "aria-current": i === active,

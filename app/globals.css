@@ -137,7 +137,7 @@ h2 {
   --cols: 6;
   --tile-min: 76px;
   --gap: 0.25rem;
-  --border: 2px;
+  --border: 3px;
   display: grid;
   gap: var(--gap);
   /* each column is at least --tile-min and at least 1/--cols of the row (so never more than --cols) */
@@ -148,10 +148,12 @@ h2 {
   .lore-grid { --gap: 0.1875rem; } /* mobile */
 }
 .tile {
-  display: block; padding: 0; background: none; border: 0; cursor: pointer;
+  display: block; padding: 0; background: none; border: 0;
+  cursor: default; /* arrow on plain photos; hand only on linked ones (a.tile) */
   outline: var(--border) solid transparent; outline-offset: calc(-1 * var(--border)); /* polaroid edge, hover only */
   transition: outline-color 0.15s;
 }
+a.tile { cursor: pointer; }
 .tile img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--line); }
 .tile img { -webkit-touch-callout: none; user-select: none; } /* no long-press image menu on iOS */
 @media (hover: hover) and (pointer: fine) {

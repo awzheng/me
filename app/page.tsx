@@ -1,5 +1,7 @@
 import ThemeToggle from "./components/ThemeToggle";
 import Lore, { type LoreItem } from "./components/Lore";
+import { linkIn } from "./components/linkIn";
+
 const socials = [
   // { label: "YouTube", href: "https://youtube.com/@awzheng" },
   { label: "GitHub", href: "https://github.com/awzheng" },
@@ -71,7 +73,7 @@ export default function Home() {
 
       <section>
         <h2>Lore</h2>
-        <Lore items={lore} />
+        <Lore items={lore.map((it) => ({ ...it, href: linkIn(it.caption) }))} />
       </section>
     </main>
   );
