@@ -125,6 +125,10 @@ h2 {
   visibility: hidden;
 }
 .lore-caption p.on { visibility: visible; }
+.lore-caption em { color: var(--muted); } /* aside: italic by default; Arial is a system font, so no download */
+/* Note line under the photos: shares the caption styles; short notes hug the photos from below */
+.lore-note { margin: 0.75rem 0 0; }
+.lore-note p { align-self: start; }
 .lore-caption time { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Customize the grid here:

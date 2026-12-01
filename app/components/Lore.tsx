@@ -4,10 +4,11 @@
 import { useEffect, useState, type ReactNode } from "react";
 
 // img: photo file name when it differs from the date (e.g. a second photo in the same month: "2026.09-1")
+// note: optional second line, shown under the photos for the same photo as the caption.
 // href: the caption's first link, found on the server by linkIn() in page.tsx; the photo opens it.
-export type LoreItem = { date: string; caption: ReactNode; img?: string; href?: string };
+export type LoreItem = { date: string; caption: ReactNode; note?: ReactNode; img?: string; href?: string };
 
-// One caption line above a square photo grid. Hovering, focusing or tapping a photo shows its
+// One caption line above a square photo grid, and an optional note line below it. Hovering, focusing or tapping a photo shows its
 // caption; the caption stays on the last photo so links inside it can be clicked.
 // Photos: public/images/memories/<img or date>-100.webp and -200.webp (1x / 2x).
 export default function Lore({ items }: { items: LoreItem[] }) {
@@ -78,6 +79,17 @@ export default function Lore({ items }: { items: LoreItem[] }) {
           );
         })}
       </div>
+      {/* Notes: same stacking as the captions (row is as tall as the longest note, so nothing
+          shifts), and they follow the same active photo. Left out entirely if no photo has one. */}
+      {items.some((it) => it.note) && (
+        <div className="lore-caption lore-note">
+          {items.map((it, i) => (
+            <p key={it.img ?? it.date} aria-hidden={i !== active} className={i === active ? "on" : undefined}>
+              <span>{it.note}</span>
+            </p>
+          ))}
+        </div>
+      )}
     </>
   );
 }

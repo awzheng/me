@@ -14,28 +14,28 @@ const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 // ─── Lore ───────────────────────────────────────────────────────────────────
 // Newest first. Each entry needs a photo: drop the original into public/images/memories/ named
-// by its date (e.g. 2027.01.jpeg) and ask Claude to make the -100/-200 WebPs, or run
-//   cwebp -q 78 -m 6 -sharp_yuv -resize 100 100 2027.01.jpeg -o 2027.01-100.webp   (crop to square first)
-//   cwebp -q 78 -m 6 -sharp_yuv -resize 200 200 2027.01.jpeg -o 2027.01-200.webp
+// by its date (e.g. 2027.01.jpeg), then make its graded -100/-200 WebPs with
+//   python3 scripts/grade-tiles.py 2027.01
 const lore: LoreItem[] = [
   { date: "2026.11", caption: <>built a robotic arm to film some cozy vlogs</> },
   { date: "2026.09", caption: <>won at hack the north with <a href="https://devpost.com/software/house-bot" {...ext}>git irl bot</a></> },
   { date: "2026.09", img: "2026.09-1", caption: <>also won jeff nguyen&rsquo;s heart</> },
-  { date: "2026.08", caption: <>became my friends&rsquo; makeup experiment for an afternoon</> },
+  { date: "2026.08", caption: <>became my friends&rsquo; makeup experiment for an evening</> },
   { date: "2026.07", caption: <>born to dessert, forced to steakhouse</> },
-  { date: "2026.05", caption: <>started my first software internship at <a href="https://miovision.com/" {...ext}>miovision</a></> },
+  { date: "2026.05", caption: <>helped make city streets a little safer at <a href="https://miovision.com/" {...ext}>miovision</a></> },
   { date: "2026.04", caption: <>hussed away the winter insulation ᕦ(ò_óˇ)ᕤ</> },
   { date: "2026.03", caption: <>built <a href="https://allocate.awzheng.me/" {...ext}>allocate</a>, a cpu controller verified with rigorous testing</> },
-  { date: "2025.10", caption: <>designed the recovery pcb for <a href="https://www.waterloorocketry.com/" {...ext}>waterloo rocketry</a>&rsquo;s world record rocket</> },
-  { date: "2025.08", caption: <>visited nara deer park in japan &lt;3</> },
-  { date: "2025.06", caption: <>saw stray kids since saja boys aren&#39;t real</> },
+  { date: "2025.10", caption: <>designed the recovery pcb for <a href="https://www.waterloorocketry.com/" {...ext}>waterloo rocketry</a>&rsquo;s record flight</>, 
+      note: <em>so, get away.</em> },
+  { date: "2025.08", caption: <>charmed by some well-mannered deer in japan</> },
+  { date: "2025.06", caption: <>saw stray kids while waiting for saja boys</> },
   { date: "2025.04", caption: <>voted best bromance for senior yearbook</> },
-  { date: "2025.03", caption: <>sam does arts caught me staring at the climbing gym</> },
+  { date: "2025.03", caption: <>tumbled down the climbing wall in front of sam does arts</> },
   { date: "2024.12", caption: <>ate 12 grapes under the table to no avail</> },
-  { date: "2024.06", caption: <>got a questionably short haircut to prove i was locked in...</> },
-  { date: "2024.04", caption: <>visited california for the first time and won deca worlds</> },
-  { date: "2023.08", caption: <>kayaked on emerald lake in british columbia</> },
-  { date: "2023.07", caption: <>camped with frogs and friends at shad mcmaster</> },
+  { date: "2024.06", caption: <>trusted my cantonese barber for the last time</> },
+  { date: "2024.04", caption: <>turned our first big dream into first place glass</> },
+  { date: "2023.08", caption: <>took the scenic route through emerald lake</> },
+  { date: "2023.07", caption: <>camped with frogs and friends at shad mac</> },
 ];
 
 // No photo yet (move into the list above once they have one):
