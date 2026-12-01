@@ -10,8 +10,8 @@ Needs: ffmpeg, cwebp, and `pip install numpy pillow scikit-image`.
 The grade is restrained on purpose: it only ever quiets a photo so it sits calmly on the
 charcoal page (bg L* ~11), and never brightens one. Each step is measured per photo
 (CIELAB), and stays off when the photo doesn't need it:
-  - brightness: photos with mean L* above 46 move halfway down to it (max 8); darker
-    photos keep their tone. Darkening uses a curve with slope 1 at black, so shadows
+  - brightness: photos with mean L* above 46 move halfway down to it; darker
+    photos keep their tone (max move 8). Darkening uses a curve with slope 1 at black, so shadows
     are not crushed.
   - glare: if >2% of the photo is near-white (L* > 90), a soft shoulder lands pure white
     at paper-white (95%).

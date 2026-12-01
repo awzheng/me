@@ -22,7 +22,7 @@ const lore: LoreItem[] = [
   { date: "2026.09", img: "2026.09-1", caption: <>also won jeff nguyen&rsquo;s heart</> },
   { date: "2026.08", caption: <>became my friends&rsquo; makeup experiment for an evening</> },
   { date: "2026.07", caption: <>born to dessert, forced to steakhouse</> },
-  { date: "2026.05", caption: <>helped make city streets a little safer at <a href="https://miovision.com/" {...ext}>miovision</a></> },
+  { date: "2026.05", caption: <>helped <a href="https://miovision.com/" {...ext}>miovision</a> make city streets a little safer</> },
   { date: "2026.04", caption: <>hussed away the winter insulation ᕦ(ò_óˇ)ᕤ</> },
   { date: "2026.03", caption: <>built <a href="https://allocate.awzheng.me/" {...ext}>allocate</a>, a cpu controller verified with rigorous testing</> },
   { date: "2025.10", caption: <>designed the recovery pcb for <a href="https://www.waterloorocketry.com/" {...ext}>waterloo rocketry</a>&rsquo;s record flight</>, 
@@ -32,7 +32,7 @@ const lore: LoreItem[] = [
   { date: "2025.04", caption: <>voted best bromance for senior yearbook</> },
   { date: "2025.03", caption: <>tumbled down the climbing wall in front of sam does arts</> },
   { date: "2024.12", caption: <>ate 12 grapes under the table to no avail</> },
-  { date: "2024.06", caption: <>trusted my cantonese barber for the last time</> },
+  // { date: "2024.06", caption: <>trusted my cantonese barber for the last time</> },
   { date: "2024.04", caption: <>turned our first big dream into first place glass</> },
   { date: "2023.08", caption: <>took the scenic route through emerald lake</> },
   { date: "2023.07", caption: <>camped with frogs and friends at shad mac</> },
@@ -71,8 +71,8 @@ export default function Home() {
         </nav>
       </header>
 
-      <section>
-        <h2>Lore</h2>
+      <section aria-label="Lore">
+        <hr className="divider" />
         <Lore items={lore.map((it) => ({ ...it, href: linkIn(it.caption) }))} />
       </section>
     </main>

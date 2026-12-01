@@ -54,7 +54,8 @@ body {
   padding: clamp(1.5rem, 6vw, 3rem) var(--gutter) clamp(1.5rem, 8vw, 6rem);
 }
 
-a { color: inherit; text-decoration: none; }
+/* Every text link (intro, captions, contacts) changes colour and underline on one short, soft fade */
+a { color: inherit; text-decoration: none; transition: color 0.15s, text-decoration-color 0.15s; }
 @media (hover: hover) and (pointer: fine) {
   a:hover { color: var(--accent); }
 }
@@ -81,7 +82,6 @@ a:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; color: var(
   text-decoration-color: color-mix(in srgb, var(--fg) 28%, transparent);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  transition: text-decoration-color 0.2s, color 0.2s;
 }
 @media (hover: hover) and (pointer: fine) {
   .intro a:hover, .lore-caption a:hover { text-decoration-color: currentColor; }
@@ -106,7 +106,12 @@ a:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; color: var(
 :root[data-icon="7"] .theme-toggle img:nth-child(7) { display: block; }
 
 /* Sections */
-section { margin-top: 2rem; }
+section { margin-top: 1.5625rem; }
+/* Short accent rule between the header and the lore (in place of a heading); follows the toggle colour */
+.divider { width: 1.75rem; height: 0.125rem; border: 0; background: var(--accent); margin: 0 0 1.625rem; }
+/* 1.5625rem above (section) and 1.625rem below look uneven but aren't: the socials' line box
+   ends ~0.4rem under their letters and the caption's starts ~0.32rem over its letters, so the
+   visible gaps from the divider to each line of text are equal, ~1.95rem (measured in Chrome). */
 h2 {
   font-family: "Hanyi WenHei", Arial, sans-serif;
   font-size: 1.5rem;
@@ -136,12 +141,15 @@ h2 {
    --tile-min = smallest a photo may get; as the window narrows, a column drops (6 → 5 → 4 …)
                 whenever photos would shrink below this, so tiles stay small and even
    --gap      = space between photos
-   --border   = hover border width (drawn over the photo's edge, so it never changes the spacing) */
+   --border   = hover border width (drawn over the photo's edge, so it never changes the spacing)
+   --fade     = how long the border takes to appear; 0s = instant (write 0s, not 0: CSS ignores
+                a bare 0 for times; it still ends up instant, but by accident) */
 .lore-grid {
   --cols: 6;
   --tile-min: 76px;
   --gap: 0.25rem;
-  --border: 3px;
+  --border: 2px;
+  --fade: 0.15s;
   display: grid;
   gap: var(--gap);
   /* each column is at least --tile-min and at least 1/--cols of the row (so never more than --cols) */
@@ -155,7 +163,7 @@ h2 {
   display: block; padding: 0; background: none; border: 0;
   cursor: default; /* arrow on plain photos; hand only on linked ones (a.tile) */
   outline: var(--border) solid transparent; outline-offset: calc(-1 * var(--border)); /* polaroid edge, hover only */
-  transition: outline-color 0.15s;
+  transition: outline-color var(--fade);
 }
 a.tile { cursor: pointer; }
 .tile img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--line); }
@@ -168,5 +176,5 @@ a.tile { cursor: pointer; }
 .tile[aria-current="true"] { outline-color: var(--accent); }
 .tile:focus-visible { outline: var(--border) solid var(--accent); outline-offset: calc(-1 * var(--border)); }
 @media (prefers-reduced-motion: reduce) {
-  .tile { transition: none; }
+  a, .tile { transition: none; }
 }

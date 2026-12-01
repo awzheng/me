@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 // img: photo file name when it differs from the date (e.g. a second photo in the same month: "2026.09-1")
 // note: optional second line, shown under the photos for the same photo as the caption.
@@ -10,9 +10,14 @@ export type LoreItem = { date: string; caption: ReactNode; note?: ReactNode; img
 
 // One caption line above a square photo grid, and an optional note line below it. Hovering, focusing or tapping a photo shows its
 // caption; the caption stays on the last photo so links inside it can be clicked.
+// On touch, the first tap on a linked photo only shows its caption; a second tap opens the link.
 // Photos: public/images/memories/<img or date>-100.webp and -200.webp (1x / 2x).
 export default function Lore({ items }: { items: LoreItem[] }) {
   const [active, setActive] = useState(0);
+  const activeRef = useRef(0);
+  const select = (i: number) => { activeRef.current = i; setActive(i); };
+  // Set on touch pointerdown, before focus moves the caption: was this photo already showing?
+  const touchOnActive = useRef<boolean | null>(null);
   // Regular (1x) screens load the 100px photos. Browsers don't re-pick srcset on pinch zoom, so
   // the first time the page is pinch-zoomed, fetch + decode every 200px photo in the background
   // and only then swap them in: no extra bytes unless someone zooms, and no flash when it swaps.
@@ -51,8 +56,12 @@ export default function Lore({ items }: { items: LoreItem[] }) {
           const tile = {
             className: "tile",
             "aria-current": i === active,
-            onPointerEnter: () => setActive(i),
-            onFocus: () => setActive(i),
+            // Touch fires pointerenter on every tap; let the tap itself decide instead.
+            onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType !== "touch") select(i); },
+            onPointerDown: (e: React.PointerEvent) => {
+              touchOnActive.current = e.pointerType === "touch" ? activeRef.current === i : null;
+            },
+            onFocus: () => select(i),
           };
           const img = (
             <img
@@ -69,11 +78,15 @@ export default function Lore({ items }: { items: LoreItem[] }) {
           );
           // Linked caption: the photo is a link opening in a new tab. Otherwise: static, selectable.
           return href ? (
-            <a key={src} href={href} target="_blank" rel="noopener noreferrer" aria-label={it.date} {...tile}>
+            <a key={src} href={href} target="_blank" rel="noopener noreferrer" aria-label={it.date} {...tile}
+              onClick={(e) => {
+                if (touchOnActive.current === false) { e.preventDefault(); select(i); } // first tap: caption only
+                touchOnActive.current = null;
+              }}>
               {img}
             </a>
           ) : (
-            <button key={src} type="button" aria-label={it.date} onClick={() => setActive(i)} {...tile}>
+            <button key={src} type="button" aria-label={it.date} onClick={() => select(i)} {...tile}>
               {img}
             </button>
           );
