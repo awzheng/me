@@ -106,9 +106,9 @@ a:focus-visible { outline: 1px solid var(--fg); outline-offset: 3px; color: var(
 :root[data-icon="7"] .theme-toggle img:nth-child(7) { display: block; }
 
 /* Sections */
-section { margin-top: 1.5625rem; }
+section { margin-top: 2rem; }
 /* Short accent rule between the header and the lore (in place of a heading); follows the toggle colour */
-.divider { width: 1.75rem; height: 0.125rem; border: 0; background: var(--accent); margin: 0 0 1.625rem; }
+.divider { width: 1.75rem; height: 0.125rem; border: 0; background: var(--accent); margin: 0 0 1rem; }
 /* 1.5625rem above (section) and 1.625rem below look uneven but aren't: the socials' line box
    ends ~0.4rem under their letters and the caption's starts ~0.32rem over its letters, so the
    visible gaps from the divider to each line of text are equal, ~1.95rem (measured in Chrome). */
